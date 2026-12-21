@@ -34,7 +34,7 @@ import (
 	authutils "github.com/fluxcd/pkg/auth/utils"
 	"github.com/fluxcd/pkg/cache"
 	"github.com/fluxcd/pkg/runtime/secrets"
-	fluxbroker "github.com/fluxcd/pkg/spiffe/brokerapi"
+	"github.com/spiffe/go-spiffe/v2/exp/brokerapi"
 
 	imagev1 "github.com/fluxcd/image-reflector-controller/api/v1"
 )
@@ -53,7 +53,7 @@ type AuthOptionsGetter struct {
 	client.Client
 	TokenCache            *cache.TokenCache
 	DefaultServiceAccount string
-	SPIFFEBroker          fluxbroker.Interface
+	SPIFFEBroker          *brokerapi.Client
 }
 
 func (r *AuthOptionsGetter) GetOptions(ctx context.Context, repo *imagev1.ImageRepository,
