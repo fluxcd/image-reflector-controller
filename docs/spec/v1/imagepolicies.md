@@ -146,7 +146,9 @@ spec:
       range: '>=1.0.0'
 ```
 
-This will select the latest stable version tag.
+This policy accepts tags with or without a leading `v`. For example, given
+`1.2.2`, `v1.2.3`, and `v1.3.0-rc.1`, it selects `v1.2.3`. The range excludes
+pre-releases, and the selected tag retains its original prefix.
 
 #### Alphabetical
 
