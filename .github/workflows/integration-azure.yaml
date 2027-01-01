@@ -18,7 +18,7 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
       - name: Authenticate to Azure
-        uses: Azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v1.4.6
+        uses: Azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v1.4.6
         with:
           creds: '{"clientId":"${{ secrets.IRC_E2E_AZ_ARM_CLIENT_ID }}","clientSecret":"${{ secrets.IRC_E2E_AZ_ARM_CLIENT_SECRET }}","subscriptionId":"${{ secrets.IRC_E2E_AZ_ARM_SUBSCRIPTION_ID }}","tenantId":"${{ secrets.IRC_E2E_AZ_ARM_TENANT_ID }}"}'
       - name: Set dynamic variables in .env
